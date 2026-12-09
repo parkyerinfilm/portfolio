@@ -19,30 +19,15 @@ body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.75 var(--f);-
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-
-/* 상단 고정 배너 바 */
-.top-banner{
-  position:fixed;top:0;left:0;right:0;z-index:25;
-  height:34px;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(13,13,16,.78);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid rgba(133,206,209,.18);
-  font-size:12px;letter-spacing:.12em;color:var(--acc);
-}
-.top-banner span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
-
-nav{position:fixed;top:34px;left:0;right:0;z-index:20}
-nav .wrap{display:flex;justify-content:flex-end;align-items:center;height:56px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20}
+nav .wrap{display:flex;justify-content:flex-end;align-items:center;height:64px}
 nav .l{display:flex;gap:24px;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .btn{border:1px solid var(--acc);background:rgba(13,13,16,.5);color:var(--acc);padding:7px 16px;border-radius:99px;cursor:pointer;font-size:13px}
 .btn.fill{background:var(--acc);color:#0b1a1b;font-weight:700}
 .btn:hover{filter:brightness(1.15)}
-
-/* 히어로 영역 (배경 이미지/영상 + 그라데이션 배너 느낌 강화) */
-.hero{position:relative;height:100vh;height:100svh;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(circle at 75% 25%, rgba(133,206,209,.16), transparent 45%), linear-gradient(180deg, #112427 0%, #0d0d10 100%)}
-.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(13,13,16,.35) 0%, rgba(13,13,16,.55) 55%, rgba(13,13,16,.92) 100%)}
+.hero{position:relative;height:100vh;height:100svh;min-height:540px;display:flex;align-items:flex-end;overflow:hidden;background:#112427}
+.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(13,13,16,.5)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:72px}
 .hero h1{margin:0;font:900 clamp(44px,9vw,112px)/1.05 var(--f);letter-spacing:-.03em}
 .hero h1 small{display:block;font:300 clamp(15px,2vw,22px)/1.4 var(--f);letter-spacing:.3em;color:var(--acc);margin-top:14px}
@@ -50,7 +35,6 @@ nav .l{display:flex;gap:24px;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips span{border:1px solid rgba(133,206,209,.55);color:var(--acc);border-radius:99px;padding:3px 14px;font-size:13px;background:rgba(13,13,16,.35)}
 .hero .sc{position:absolute;z-index:2;right:24px;bottom:28px;font-size:12px;color:var(--mut);writing-mode:vertical-rl}
-
 section{padding:clamp(56px,9vw,112px) 0}
 h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.01em}
 .hl{margin:0}.hl .im{aspect-ratio:21/9;border-radius:10px;overflow:hidden;background:#112427}
@@ -93,7 +77,7 @@ footer{padding:32px 0 40px;text-align:center;color:var(--mut);font-size:13px;bor
 .box h3{margin:16px 0 0;font-size:22px;font-weight:500}.box p{margin:10px 0}.x{float:right;margin-bottom:10px}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
 
-/* 커서 따라다니는 별 & 영단어 입자 스타일 */
+/* 커서 움직일 때 나오는 별 & 영단어 스타일 */
 .trail-item{
   position:fixed;
   pointer-events:none;
@@ -175,9 +159,7 @@ function proj(){
 function view(){
  const p=S.profile,h=S.hl,lk=(u,t)=>safe(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
  const chips=p.tools.split('/').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
- const bannerText = p.banner || 'PARK YERIN PORTFOLIO · VIDEO PLANNING & EDITING';
  $('#view').innerHTML=`
-<div class="top-banner" role="banner"><span>${esc(bannerText)}</span></div>
 <nav><div class="wrap"><div class="l"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></nav>
 <header class="hero">${md(p.hero)}<div class="wrap"><h1>${esc(p.name)}<small>${esc(p.en)}</small></h1><p>${esc(p.tag)}<br><span style="color:var(--mut);font-size:.8em">${esc(p.role)}</span></p><div class="chips">${chips}</div></div><span class="sc">Scroll</span></header>
 ${im(h.img)?`<section><div class="wrap"><figure class="hl"><div class="im">${md(h.img)}</div><figcaption>${esc(h.cap)}</figcaption></figure></div></section>`:''}
@@ -221,7 +203,7 @@ function intro(){
  })(t0);
 }
 
-// 커서 움직일 때 별 & 영단어 트레일 효과
+// 커서 움직일 때 별(✦, ✧, ★) & 영단어 나오는 부분
 if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
  const stars=['✦','✧','★'];
  const words=['CUT','SCENE','FRAME','PLAY','STORY','EDIT','MOMENT'];
@@ -233,7 +215,7 @@ if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:
   if(now-lastTrail<75)return;
   lastTrail=now;
 
-  const isWord=Math.random()<0.35; // 약 35% 확률로 영단어, 65% 확률로 별
+  const isWord=Math.random()<0.35; // 영단어 나올 확률 (0.35 = 35%)
   const el=document.createElement('span');
   el.className='trail-item '+(isWord?'word':'star');
 
