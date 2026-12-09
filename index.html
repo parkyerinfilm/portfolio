@@ -38,11 +38,6 @@ nav .l{display:flex;gap:24px;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)
 section{padding:clamp(56px,9vw,112px) 0}
 h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.01em}
 
-/* 프로젝트 단독 보기 모드일 때 히어로/어바웃 숨김 및 상단 여백 확보 */
-body.only-projects .hero,
-body.only-projects .solo-hide{display:none!important}
-body.only-projects #projects{padding-top:96px!important;min-height:70vh}
-
 /* About 제목 + 연필 아이콘 버튼 */
 .h2-row{display:flex;align-items:center;gap:12px;margin:0 0 40px}
 .h2-row h2{margin:0}
@@ -197,12 +192,13 @@ body.only-projects #projects{padding-top:96px!important;min-height:70vh}
 }
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 24px}
-.card{cursor:pointer;display:block;text-align:left;background:none;border:0;padding:0;width:100%}
+.card{cursor:pointer;display:block;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--acc);transform:translateY(-3px)}
 .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#112427;border:1px solid var(--line)}
 .th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .th img,.card:hover .th video{transform:scale(1.04)}
 .th .pl{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(244,243,240,.92);display:grid;place-items:center}
 .th .pl::after{content:"";border-left:14px solid #17140c;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.card h3{margin:14px 0 0;font-size:18px;font-weight:500}.card .m{color:var(--mut);font-size:14px;margin-top:4px;white-space:pre-line}
+.card h3{margin:14px 0 0;font-size:18px;font-weight:600;line-height:1.4}.card .m{color:var(--mut);font-size:14px;margin-top:4px;white-space:pre-line}
 
 /* 대표작 3개 리스트 + 나머지 링크/이름 리스트업 스타일 */
 .pick-subhd{
@@ -229,7 +225,7 @@ body.only-projects #projects{padding-top:96px!important;min-height:70vh}
 .pick-num{font-size:12px;color:var(--mut);font-weight:500}
 .pick-card h3{margin:0;font-size:17px;font-weight:600;line-height:1.4}
 
-/* 3줄 요약 메타 정보 (역할 / 포인트 / 성과) */
+/* 3줄 요약 메타 정보 (참여 역할 / 연출 포인트 / 성과) */
 .work-meta{
   list-style:none;
   margin:10px 0 0;
@@ -268,7 +264,7 @@ body.only-projects #projects{padding-top:96px!important;min-height:70vh}
 .modal-meta li{display:flex;gap:12px;align-items:baseline}
 .modal-meta b{
   flex-shrink:0;
-  min-width:68px;
+  min-width:74px;
   font-size:12.5px;
   font-weight:700;
   color:var(--acc);
@@ -355,12 +351,6 @@ const safe=u=>/^https:\/\//.test(u||'')?u:'';
 const im=p=>/^(images\/[^"'<>\\]+|https:\/\/[^"'<>\\\s]+)$/.test(p||'')&&p.indexOf('..')<0?encodeURI(p):'';
 const md=(p,ctl)=>!im(p)?'':/\.(mp4|webm)$/i.test(p)?`<video src="${im(p)}" ${ctl?'controls autoplay':'autoplay muted loop'} playsinline></video>`:`<img src="${im(p)}" alt="">`;
 let nav={c:null,f:null};
-let onlyProjects=false;
-
-function setOnlyProjects(flag){
-  onlyProjects=Boolean(flag);
-  document.body.classList.toggle('only-projects', onlyProjects);
-}
 
 function embed(u,auto){try{const x=new URL(u),h=x.hostname.replace('www.',''),q=auto?'?autoplay=1&rel=0':'?rel=0';
  if(h==='youtu.be')return 'https://www.youtube.com/embed/'+encodeURIComponent(x.pathname.slice(1))+q;
@@ -400,7 +390,7 @@ function getTop3(f){
 
 function metaHTML(w, isModal){
   const rows = [];
-  if(w.role) rows.push(`<li><b>담당 역할</b><span>${esc(w.role)}</span></li>`);
+  if(w.role) rows.push(`<li><b>참여 역할</b><span>${esc(w.role)}</span></li>`);
   if(w.point) rows.push(`<li><b>연출 포인트</b><span>${esc(w.point)}</span></li>`);
   if(w.result) rows.push(`<li><b>성과·특징</b><span>${esc(w.result)}</span></li>`);
   if(rows.length){
@@ -453,15 +443,13 @@ function view(){
  const p=S.profile,h=S.hl,lk=(u,t)=>safe(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:'';
  const chips=p.tools.split('/').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join('');
  $('#view').innerHTML=`
-<nav><div class="wrap"><div class="l"><a href="#about" data-nav="full">About</a><a href="#projects" data-nav="projects">Projects</a><a href="#contact" data-nav="full">Contact</a></div></div></nav>
+<nav><div class="wrap"><div class="l"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></nav>
 <header class="hero">${md(p.hero)}<div class="wrap"><h1>${esc(p.name)}<small>${esc(p.en)}</small></h1><p>${esc(p.tag)}<br><span style="color:var(--mut);font-size:.8em">${esc(p.role)}</span></p><div class="chips">${chips}</div></div><span class="sc">Scroll</span></header>
-${im(h.img)?`<section class="solo-hide"><div class="wrap"><figure class="hl"><div class="im">${md(h.img)}</div><figcaption>${esc(h.cap)}</figcaption></figure></div></section>`:''}
-<section id="about" class="solo-hide" style="padding-top:48px"><div class="wrap"><div class="h2-row"><h2>About</h2><button class="memo-btn" data-act="bio" aria-label="세부 프로필 메모장 열기" title="세부 프로필"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><div class="about2"><div><p class="lead">${esc(p.about)}</p><p class="st">${esc(p.statement)}</p></div><div><h3 class="sub">CAREER</h3>${S.career.map(c=>`<div class="job"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>`).join('')}</div></div></div></section>
+${im(h.img)?`<section><div class="wrap"><figure class="hl"><div class="im">${md(h.img)}</div><figcaption>${esc(h.cap)}</figcaption></figure></div></section>`:''}
+<section id="about" style="padding-top:48px"><div class="wrap"><div class="h2-row"><h2>About</h2><button class="memo-btn" data-act="bio" aria-label="세부 프로필 메모장 열기" title="세부 프로필"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button></div><div class="about2"><div><p class="lead">${esc(p.about)}</p><p class="st">${esc(p.statement)}</p></div><div><h3 class="sub">CAREER</h3>${S.career.map(c=>`<div class="job"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>`).join('')}</div></div></div></section>
 <section id="projects" style="padding-top:0"><div class="wrap">${proj()}</div></section>
 <section id="contact" class="ct"><div class="wrap"><h2>Contact</h2><div class="ls"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.email2?`<a href="mailto:${esc(p.email2)}">${esc(p.email2)}</a>`:''}</div><div class="sb">${lk(p.insta,'Instagram')}${lk(p.yt,'YouTube')}${lk(p.li,'LinkedIn')}</div></div></section>
-<footer><div class="wrap">${esc(p.outro)}<br>© ${esc(p.name)}(${esc(p.en)})</div></footer>`;
- document.body.classList.toggle('only-projects', onlyProjects);
-}
+<footer><div class="wrap">${esc(p.outro)}<br>© ${esc(p.name)}(${esc(p.en)})</div></footer>`}
 
 const APPLE_NOTE = {
   folder: '메모 · PARK YERIN',
@@ -587,53 +575,15 @@ function openPick_(c,f,i){
 
 const go=()=>$('#projects').scrollIntoView({behavior:'smooth'});
 document.addEventListener('click',e=>{
- const navLink=e.target.closest('nav a');
- if(navLink){
-  const mode=navLink.dataset.nav;
-  if(mode==='projects'){
-   e.preventDefault();
-   setOnlyProjects(true);
-   window.scrollTo({top:0,behavior:'smooth'});
-   return;
-  }
-  if(mode==='full'){
-   const targetId=navLink.getAttribute('href');
-   if(onlyProjects){
-    e.preventDefault();
-    setOnlyProjects(false);
-    setTimeout(()=>{
-     const el=targetId&&$(targetId);
-     if(el)el.scrollIntoView({behavior:'smooth'});
-    },30);
-   }
-   return;
-  }
- }
-
  const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset,a=d.act;
  if(a==='none')return;
  if(a==='bio')openBio();
  else if(a==='open')open_(+d.c,+d.f,+d.i);
  else if(a==='open-pick')openPick_(+d.c,+d.f,+d.i);
  else if(a==='close')$('#modal').innerHTML='';
- else if(a==='cat'){
-  nav.c=+d.c;
-  nav.f=S.cats[nav.c].f.length===1?0:null;
-  setOnlyProjects(true);
-  view();
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- else if(a==='fold'){
-  nav.f=+d.f;
-  setOnlyProjects(true);
-  view();
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- else if(a==='home'){
-  nav={c:null,f:null};
-  view();
-  window.scrollTo({top:0,behavior:'smooth'});
- }
+ else if(a==='cat'){nav.c=+d.c;nav.f=S.cats[nav.c].f.length===1?0:null;view();go()}
+ else if(a==='fold'){nav.f=+d.f;view();go()}
+ else if(a==='home'){nav={c:null,f:null};view();go()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').innerHTML=''});
 
