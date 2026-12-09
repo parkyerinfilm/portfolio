@@ -38,7 +38,7 @@ nav .l{display:flex;gap:24px;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)
 section{padding:clamp(56px,9vw,112px) 0}
 h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.01em}
 
-/* About 제목 + 연필 아이콘 버튼 스타일 */
+/* About 제목 + 연필 아이콘 버튼 */
 .h2-row{display:flex;align-items:center;gap:12px;margin:0 0 40px}
 .h2-row h2{margin:0}
 .memo-btn{
@@ -51,34 +51,100 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .memo-btn:hover{border-color:var(--acc);background:rgba(133,206,209,.12);transform:translateY(-2px)}
 .memo-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* 메모장 팝업 카드 스타일 */
-.notepad{
-  background:var(--bg2);
-  border:1px solid var(--line);
-  border-radius:14px;
+/* 애플 메모장 스타일 팝업 (--acc #85CED1 포인트 유지) */
+.apple-note{
+  background:#1c1c20;
+  border:1px solid rgba(133,206,209,.28);
+  border-radius:16px;
   overflow:hidden;
-  width:min(640px,100%);
-  box-shadow:0 24px 60px rgba(0,0,0,.65);
+  width:min(700px,100%);
+  box-shadow:0 28px 70px rgba(0,0,0,.72);
 }
-.np-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 20px;
-  background:#1d1d24;
+.an-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;
+  background:#242429;
   border-bottom:1px solid var(--line);
 }
-.np-dots{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);font-weight:500}
-.np-dots i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.np-dots i:nth-child(1){background:#ff5f56}
-.np-dots i:nth-child(2){background:#ffbd2e}
-.np-dots i:nth-child(3){background:#27c93f}
-.np-dots span{margin-left:6px}
-.np-body{padding:24px 26px 28px;max-height:75vh;overflow-y:auto}
-.np-sec{margin-bottom:22px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
-.np-sec:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
-.np-sec h4{margin:0 0 10px;font-size:12px;letter-spacing:.18em;color:var(--acc);font-weight:700}
-.np-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:#e2e0e8}
-.np-list li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.np-list small{color:var(--mut);font-size:13px}
+.an-left{display:flex;align-items:center;gap:12px;min-width:0}
+.an-lights{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.an-lights i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.an-lights i:nth-child(1){background:#ff5f56}
+.an-lights i:nth-child(2){background:#ffbd2e}
+.an-lights i:nth-child(3){background:#27c93f}
+.an-folder{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:500;color:var(--acc);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.an-sheet{
+  padding:20px 26px 28px;
+  max-height:76vh;
+  overflow-y:auto;
+  background-image:linear-gradient(to bottom, rgba(133,206,209,.04), transparent 140px);
+}
+.an-meta{
+  text-align:center;
+  font-size:12px;
+  color:var(--mut);
+  margin-bottom:8px;
+  letter-spacing:.04em;
+}
+.an-title{
+  margin:0 0 18px;
+  padding-bottom:14px;
+  border-bottom:1.5px solid rgba(133,206,209,.45);
+  font-size:22px;
+  font-weight:700;
+  color:var(--fg);
+  letter-spacing:-.01em;
+}
+.an-group{
+  margin-bottom:22px;
+  padding-bottom:18px;
+  border-bottom:1px dashed var(--line);
+}
+.an-group:last-child{
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:0;
+}
+.an-sec-hd{
+  margin:0 0 12px;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--acc);
+}
+.an-cards{display:grid;gap:10px}
+.an-item{
+  padding:12px 14px;
+  border-radius:10px;
+  background:#141418;
+  border-left:3px solid var(--acc);
+}
+.an-item-top{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.an-item-top b{font-size:15px;font-weight:700;color:var(--fg)}
+.an-item-top small{font-size:12px;color:var(--acc);font-weight:500}
+.an-item p{
+  margin:5px 0 0;
+  font-size:13.5px;
+  line-height:1.65;
+  color:#c9c7d1;
+  white-space:pre-line;
+}
+.an-badges{display:flex;flex-wrap:wrap;gap:8px}
+.an-badge{
+  border:1px solid rgba(133,206,209,.45);
+  background:rgba(133,206,209,.08);
+  color:var(--fg);
+  border-radius:8px;
+  padding:6px 12px;
+  font-size:13px;
+  font-weight:500;
+}
 
 .hl{margin:0}.hl .im{aspect-ratio:21/9;border-radius:10px;overflow:hidden;background:#112427}
 .hl img,.hl video{width:100%;height:100%;object-fit:cover;display:block}.hl figcaption{margin-top:12px;color:var(--mut);font-size:14px}
@@ -152,7 +218,7 @@ footer{padding:32px 0 40px;text-align:center;color:var(--mut);font-size:13px;bor
   }
 }
 
-@media(max-width:760px){.about2,.feat2{grid-template-columns:1fr}nav .l a{display:none}.hero .sc{display:none}}
+@media(max-width:760px){.about2,.feat2{grid-template-columns:1fr}nav .l a{display:none}.hero .sc{display:none}.an-sheet{padding:18px 18px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.trail-item{display:none!important}}
 #cur{display:none}
 @media(pointer:fine){body.cc,body.cc *{cursor:none!important}}
@@ -211,48 +277,106 @@ ${im(h.img)?`<section><div class="wrap"><figure class="hl"><div class="im">${md(
 <section id="contact" class="ct"><div class="wrap"><h2>Contact</h2><div class="ls"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.email2?`<a href="mailto:${esc(p.email2)}">${esc(p.email2)}</a>`:''}</div><div class="sb">${lk(p.insta,'Instagram')}${lk(p.yt,'YouTube')}${lk(p.li,'LinkedIn')}</div></div></section>
 <footer><div class="wrap">${esc(p.outro)}<br>© ${esc(p.name)}(${esc(p.en)})</div></footer>`}
 
-// 연필 아이콘 클릭 시 열리는 세부 프로필 메모장 내용 (여기 내용을 자유롭게 수정하세요!)
-const BIO_NOTE = [
-  {
-    title: 'EDUCATION · 학력',
-    items: [
-      { text: 'OO대학교 OO학과 졸업', sub: '2020.03 – 2024.02' },
-      { text: '청년취업사관학교 새싹(SeSAC) 과정 수료', sub: '2026' }
-    ]
-  },
-  {
-    title: 'CAREER · 경력 및 활동',
-    items: [
-      { text: '연합뉴스티브이 디지털콘텐츠부 편집팀 (파견)', sub: '방송·유튜브 롱폼 및 숏폼 제작' },
-      { text: '교내 방송국 / 미디어 제작 활동', sub: '기획·촬영·편집' }
-    ]
-  },
-  {
-    title: 'LICENSE & TOOLS · 자격증 및 활용 툴',
-    items: [
-      { text: 'GTQ 그래픽기술자격 1급', sub: '한국생산성본부' },
-      { text: 'Premiere Pro / After Effects / Photoshop / Illustrator', sub: '영상 편집 및 디자인' }
-    ]
-  }
-];
+// 애플 메모장 팝업 데이터 (파란 네모 표시 영역 내용 반영)
+const APPLE_NOTE = {
+  folder: '메모 · PARK YERIN',
+  meta: 'PORTFOLIO · 2026',
+  title: '시청자의 시선으로 이야기를 재구성하는 영상 제작자 박예린',
+  careerAndEdu: [
+    {
+      role: '연합뉴스TV 디지털콘텐츠부 영상편집팀',
+      period: '2024. 10 ~ 2026. 10 | 파견',
+      desc: '방송/유튜브용 정기 콘텐츠 <현장의재구성> 전담 (편집 담당 | 주 1-2회 제작)\n유튜브 콘텐츠 <쎈속뉴스> 비정기적 제작 (영상 자료 조사 및 편집 담당 | 비정기적)\n그 외) 쇼츠 제작 , <잠못세> (소재 선별, 자료 조사, 구성안, 편집) 등'
+    },
+    {
+      role: '동서대학교 방송영상학과 졸업',
+      period: '2020 - 2025',
+      desc: ''
+    },
+    {
+      role: '링커리어 콘텐츠 에디터 14기',
+      period: '2023 (대외활동)',
+      desc: '대학생 커뮤니티 관리 | 인터뷰이 선정 및 진행 | 일러스트 활용 카드뉴스 제작 등'
+    },
+    {
+      role: '교내 방송국 국원 (DSUBS)',
+      period: '2020. 2 ~ 2022. 2 (교내활동)',
+      desc: '아침 라디오 송출 | 유튜브 콘텐츠 제작 | 학교 행사 참여 등'
+    }
+  ],
+  licenses: [
+    'GTQ 포토샵 자격증 1급',
+    '토익스피킹 IM3'
+  ],
+  tools: [
+    {
+      name: 'Premiere Pro',
+      desc: '기본 컷편집 | 자막 디자인 및 효과 | 키프레임 적용 | 색보정 | 블러 | 간단한 음향 보정(변조 등) 등'
+    },
+    {
+      name: 'Photoshop',
+      desc: '썸네일 제작 | 자막 디자인 | 색보정 | 블러 | 카드뉴스 제작 등'
+    },
+    {
+      name: 'After Effects',
+      desc: '키프레임을 활용한 간단한 도형 움직임 및 자막 효과 제작 등'
+    },
+    {
+      name: 'Illustrator',
+      desc: '펜툴과 도형을 활용한 간단한 포스터 및 로고 작업 | PPT 제작 등'
+    }
+  ]
+};
 
 function openBio(){
+  const n = APPLE_NOTE;
   $('#modal').innerHTML = `
   <div class="ov" data-act="close">
-    <div class="notepad" data-act="none" role="dialog" aria-modal="true" aria-label="박예린 세부 프로필 메모장">
-      <div class="np-head">
-        <div class="np-dots"><i></i><i></i><i></i><span>YERIN_PROFILE.txt</span></div>
+    <div class="apple-note" data-act="none" role="dialog" aria-modal="true" aria-label="애플 메모장 세부 프로필">
+      <div class="an-bar">
+        <div class="an-left">
+          <div class="an-lights"><i></i><i></i><i></i></div>
+          <div class="an-folder"><span>${esc(n.folder)}</span></div>
+        </div>
         <button class="btn" data-act="close">닫기</button>
       </div>
-      <div class="np-body">
-        ${BIO_NOTE.map(sec => `
-          <div class="np-sec">
-            <h4>${esc(sec.title)}</h4>
-            <ul class="np-list">
-              ${sec.items.map(it => `<li><span>${esc(it.text)}</span>${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</li>`).join('')}
-            </ul>
+      <div class="an-sheet">
+        <div class="an-meta">${esc(n.meta)}</div>
+        <h3 class="an-title">${esc(n.title)}</h3>
+
+        <div class="an-group">
+          <div class="an-sec-hd">CAREER · EDUCATION · ACTIVITIES</div>
+          <div class="an-cards">
+            ${n.careerAndEdu.map(item => `
+              <div class="an-item">
+                <div class="an-item-top">
+                  <b>${esc(item.role)}</b>
+                  ${item.period ? `<small>${esc(item.period)}</small>` : ''}
+                </div>
+                ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
+              </div>
+            `).join('')}
           </div>
-        `).join('')}
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">LICENSE &amp; LANGUAGE</div>
+          <div class="an-badges">
+            ${n.licenses.map(lic => `<span class="an-badge">${esc(lic)}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">SKILL TOOL</div>
+          <div class="an-cards">
+            ${n.tools.map(t => `
+              <div class="an-item">
+                <div class="an-item-top"><b>${esc(t.name)}</b></div>
+                ${t.desc ? `<p>${esc(t.desc)}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
       </div>
     </div>
   </div>`;
