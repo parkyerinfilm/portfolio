@@ -36,7 +36,7 @@ nav .l{display:flex;gap:24px;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)
 .chips span{border:1px solid rgba(133,206,209,.55);color:var(--acc);border-radius:99px;padding:3px 14px;font-size:13px;background:rgba(13,13,16,.35)}
 .hero .sc{position:absolute;z-index:2;right:24px;bottom:28px;font-size:12px;color:var(--mut);writing-mode:vertical-rl}
 section{padding:clamp(56px,9vw,112px) 0}
-h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.01em}
+h2{margin:16px 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.01em}
 .hl{margin:0}.hl .im{aspect-ratio:21/9;border-radius:10px;overflow:hidden;background:#112427}
 .hl img,.hl video{width:100%;height:100%;object-fit:cover;display:block}.hl figcaption{margin-top:12px;color:var(--mut);font-size:14px}
 .about2{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(36px,6vw,80px);align-items:start}
@@ -163,7 +163,7 @@ function view(){
 <nav><div class="wrap"><div class="l"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div></nav>
 <header class="hero">${md(p.hero)}<div class="wrap"><h1>${esc(p.name)}<small>${esc(p.en)}</small></h1><p>${esc(p.tag)}<br><span style="color:var(--mut);font-size:.8em">${esc(p.role)}</span></p><div class="chips">${chips}</div></div><span class="sc">Scroll</span></header>
 ${im(h.img)?`<section><div class="wrap"><figure class="hl"><div class="im">${md(h.img)}</div><figcaption>${esc(h.cap)}</figcaption></figure></div></section>`:''}
-<section id="about" style="padding-top:0"><div class="wrap"><h2>About</h2><div class="about2"><div><p class="lead">${esc(p.about)}</p><p class="st">${esc(p.statement)}</p></div><div><h3 class="sub">CAREER</h3>${S.career.map(c=>`<div class="job"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>`).join('')}</div></div></div></section>
+<section id="about"><div class="wrap"><h2>About</h2><div class="about2"><div><p class="lead">${esc(p.about)}</p><p class="st">${esc(p.statement)}</p></div><div><h3 class="sub">CAREER</h3>${S.career.map(c=>`<div class="job"><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div>`).join('')}</div></div></div></section>
 <section id="projects" style="padding-top:0"><div class="wrap">${proj()}</div></section>
 <section id="contact" class="ct"><div class="wrap"><h2>Contact</h2><div class="ls"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.email2?`<a href="mailto:${esc(p.email2)}">${esc(p.email2)}</a>`:''}</div><div class="sb">${lk(p.insta,'Instagram')}${lk(p.yt,'YouTube')}${lk(p.li,'LinkedIn')}</div></div></section>
 <footer><div class="wrap">${esc(p.outro)}<br>© ${esc(p.name)}(${esc(p.en)})</div></footer>`}
