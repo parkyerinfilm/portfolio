@@ -203,7 +203,7 @@ function intro(){
  })(t0);
 }
 
-// 커서 움직일 때 별(✦, ✧, ★) & 영단어 나오는 부분
+// 히어로(.hero) 영역에서만 별(✦, ✧, ★) & 영단어가 나오도록 제한
 if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
  const stars=['✦','✧','★'];
  const words=['CUT','SCENE','FRAME','PLAY','STORY','EDIT','MOMENT'];
@@ -211,11 +211,17 @@ if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:
  let lastTrail=0;
 
  addEventListener('mousemove',e=>{
+  const hero=$('.hero');
+  if(!hero)return;
+  const r=hero.getBoundingClientRect();
+  const inHero=e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
+  if(!inHero)return;
+
   const now=performance.now();
   if(now-lastTrail<75)return;
   lastTrail=now;
 
-  const isWord=Math.random()<0.35; // 영단어 나올 확률 (0.35 = 35%)
+  const isWord=Math.random()<0.35;
   const el=document.createElement('span');
   el.className='trail-item '+(isWord?'word':'star');
 
