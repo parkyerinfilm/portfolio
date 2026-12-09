@@ -161,13 +161,43 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .fold::before{content:"";position:absolute;left:-1px;top:-14px;width:84px;height:15px;background:var(--bg2);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
 .fold b{display:block;font-size:20px;font-weight:500}.fold small{color:var(--mut);font-size:13px}
 .fold:hover{border-color:var(--acc);transform:translateY(-3px)}
+
+/* 폴더 진입 시 상단 About(프로그램 소개 + 내 역할) 브리핑 박스 */
+.fold-brief{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:24px 40px;
+  padding:24px 26px;
+  margin:0 0 38px;
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-left:3px solid var(--acc);
+  border-radius:12px;
+}
+.fold-brief.single{grid-template-columns:1fr}
+.fb-label{
+  font-size:12px;
+  letter-spacing:.18em;
+  color:var(--acc);
+  font-weight:700;
+  margin-bottom:8px;
+}
+.fb-text{
+  margin:0;
+  font-size:15px;
+  line-height:1.75;
+  color:#e2e0e8;
+  white-space:pre-line;
+  word-break:keep-all;
+}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:36px 24px}
 .card{cursor:pointer;display:block;text-align:left;background:none;border:0;padding:0;width:100%}
 .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#112427;border:1px solid var(--line)}
 .th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .th img,.card:hover .th video{transform:scale(1.04)}
 .th .pl{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(244,243,240,.92);display:grid;place-items:center}
 .th .pl::after{content:"";border-left:14px solid #17140c;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.card h3{margin:14px 0 0;font-size:18px;font-weight:500}.card .m{color:var(--mut);font-size:14px}
+.card h3{margin:14px 0 0;font-size:18px;font-weight:500}.card .m{color:var(--mut);font-size:14px;margin-top:4px;white-space:pre-line}
 
 /* 대표작 3개 리스트 + 나머지 링크/이름 리스트업 스타일 */
 .pick-subhd{
@@ -183,17 +213,62 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
   gap:28px 22px;
 }
 .pick-card{
-  cursor:pointer;display:block;text-align:left;
+  cursor:pointer;display:flex;flex-direction:column;text-align:left;
   background:var(--bg2);border:1px solid var(--line);
   border-radius:12px;padding:14px;width:100%;
   transition:border-color .25s,transform .25s;
 }
 .pick-card:hover{border-color:var(--acc);transform:translateY(-3px)}
-.pick-card .th{margin-bottom:12px}
+.pick-card .th{margin-bottom:12px;width:100%}
 .pick-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .pick-num{font-size:12px;color:var(--mut);font-weight:500}
-.pick-card h3{margin:0;font-size:17px;font-weight:500;line-height:1.4}
-.pick-card p{margin:6px 0 0;color:var(--mut);font-size:13.5px;line-height:1.55;white-space:pre-line}
+.pick-card h3{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+
+/* 3줄 요약 메타 정보 (역할 / 포인트 / 성과) */
+.work-meta{
+  list-style:none;
+  margin:10px 0 0;
+  padding:10px 0 0;
+  border-top:1px dashed var(--line);
+  display:grid;
+  gap:5px;
+  font-size:13px;
+  line-height:1.5;
+  color:#cfcdd6;
+}
+.work-meta li{display:flex;gap:8px;align-items:baseline}
+.work-meta b{
+  flex-shrink:0;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--acc);
+  letter-spacing:.02em;
+}
+.work-plain{margin:8px 0 0;color:var(--mut);font-size:13.5px;line-height:1.55;white-space:pre-line}
+
+/* 모달 내부 상세 설명 박스 */
+.modal-meta{
+  list-style:none;
+  margin:14px 0 18px;
+  padding:14px 18px;
+  background:var(--bg2);
+  border:1px solid var(--line);
+  border-left:3px solid var(--acc);
+  border-radius:10px;
+  display:grid;
+  gap:8px;
+  font-size:14.5px;
+  color:#e2e0e8;
+}
+.modal-meta li{display:flex;gap:12px;align-items:baseline}
+.modal-meta b{
+  flex-shrink:0;
+  min-width:68px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--acc);
+}
+
 .list-wrap{margin-top:44px}
 .list-wrap .memo{margin-top:12px}
 
@@ -248,7 +323,7 @@ footer{padding:32px 0 40px;text-align:center;color:var(--mut);font-size:13px;bor
 }
 
 @media(max-width:920px){.pick-grid{grid-template-columns:1fr}}
-@media(max-width:760px){.about2,.feat2{grid-template-columns:1fr}nav .l a{display:none}.hero .sc{display:none}.an-sheet{padding:18px 18px 24px}}
+@media(max-width:760px){.about2,.feat2,.fold-brief{grid-template-columns:1fr}nav .l a{display:none}.hero .sc{display:none}.an-sheet{padding:18px 18px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.trail-item{display:none!important}}
 #cur{display:none}
 @media(pointer:fine){body.cc,body.cc *{cursor:none!important}}
@@ -290,7 +365,7 @@ const isSeriesFolder = f => {
   return f.mode === 'memo' || f.mode === 'series' || SERIES_NAMES.includes(clean);
 };
 
-// 대표작 3개 추출 (f.featured 또는 f.picks 배열이 있으면 우선 사용, 없으면 fe 기반 생성)
+// 대표작 3개 추출
 function getTop3(f){
   const raw = Array.isArray(f.featured) ? f.featured : (Array.isArray(f.picks) ? f.picks : []);
   const list = [];
@@ -302,13 +377,41 @@ function getTop3(f){
     }else{
       list.push({
         t: `대표작 ${i + 1} 제목`,
-        d: '대표작 설명을 추가해 주세요.',
+        role: '',
+        point: '',
+        result: '',
+        d: '담당 역할과 편집 포인트를 적어주세요.',
         u: '',
         th: ''
       });
     }
   }
   return list;
+}
+
+// 역할 / 포인트 / 성과 3줄 요약 렌더러 (카드용 & 모달용)
+function metaHTML(w, isModal){
+  const rows = [];
+  if(w.role) rows.push(`<li><b>담당 역할</b><span>${esc(w.role)}</span></li>`);
+  if(w.point) rows.push(`<li><b>연출 포인트</b><span>${esc(w.point)}</span></li>`);
+  if(w.result) rows.push(`<li><b>성과·특징</b><span>${esc(w.result)}</span></li>`);
+  if(rows.length){
+    return `<ul class="${isModal ? 'modal-meta' : 'work-meta'}">${rows.join('')}</ul>`;
+  }
+  if(w.d){
+    return isModal ? `<p>${esc(w.d)}</p>` : `<p class="work-plain">${esc(w.d)}</p>`;
+  }
+  return '';
+}
+
+// 폴더 진입 시 상단 About(프로그램 소개 + 내 역할) 브리핑 박스
+function briefHTML(f){
+  if(!f || (!f.about && !f.role)) return '';
+  const both = Boolean(f.about && f.role);
+  return `<div class="fold-brief${both ? '' : ' single'}">
+    ${f.about ? `<div><div class="fb-label">ABOUT · 프로그램 소개</div><p class="fb-text">${esc(f.about)}</p></div>` : ''}
+    ${f.role ? `<div><div class="fb-label">MY ROLE · 담당 역할</div><p class="fb-text">${esc(f.role)}</p></div>` : ''}
+  </div>`;
 }
 
 const cnt=f=>f.items.length+(isSeriesFolder(f)?getTop3(f).length:0);
@@ -321,18 +424,22 @@ function proj(){
  else if(!f)h+=`<div class="folds">${c.f.map((x,i)=>fold(x.n,cnt(x)+'개 작업',`data-act="fold" data-f="${i}"`)).join('')}</div>`;
  else if(isSeriesFolder(f)){
   const top3 = getTop3(f);
+  h+=briefHTML(f);
   h+=`<div class="pick-subhd">REPRESENTATIVE WORKS · 대표작 3</div>`;
   h+=`<div class="pick-grid">${top3.map((w,i)=>`
     <button class="pick-card" data-act="open-pick" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}">
       <div class="th">${md(w.th)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div>
       <div class="pick-top"><span class="bd">대표작</span><span class="pick-num">0${i+1}</span></div>
       <h3>${esc(w.t || `대표작 ${i+1}`)}</h3>
-      ${w.d?`<p>${esc(w.d)}</p>`:''}
+      ${metaHTML(w, false)}
     </button>
   `).join('')}</div>`;
   h+=`<div class="list-wrap"><div class="pick-subhd">MORE CLIPS · 작업 목록</div><div class="memo">${f.items.map(it=>safe(it.u)?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:`<div>${esc(it.t)}</div>`).join('')||'<div>아직 추가된 링크 목록이 없어요</div>'}</div></div>`;
  }
- else h+=`<div class="grid">${f.items.map((w,i)=>`<button class="card" data-act="open" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}"><div class="th">${md(w.th)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div><h3>${esc(w.t)}</h3><div class="m">${esc(w.d)}</div></button>`).join('')||'<p style="color:var(--mut)">아직 작업이 없어요</p>'}</div>`;
+ else{
+  h+=briefHTML(f);
+  h+=`<div class="grid">${f.items.map((w,i)=>`<button class="card" data-act="open" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}"><div class="th">${md(w.th)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div><h3>${esc(w.t)}</h3>${metaHTML(w, false)}</button>`).join('')||'<p style="color:var(--mut)">아직 작업이 없어요</p>'}</div>`;
+ }
  return h}
 
 function view(){
@@ -455,7 +562,7 @@ function openBio(){
 function renderModalWork(w){
   if(!w)return;
   const e=embed(w.u,1),l=safe(w.u);
-  $('#modal').innerHTML=`<div class="ov" data-act="close"><div class="box" data-act="none"><button class="btn x" data-act="close">닫기</button><div class="fr">${e?`<iframe src="${e}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(w.t)}"></iframe>`:im(w.th)?md(w.th,1):`<div class="nov">${l?`<a class="btn fill" href="${esc(l)}" target="_blank" rel="noopener">보러 가기</a>`:'링크나 이미지를 추가해 주세요'}</div>`}</div><h3>${esc(w.t)}</h3>${w.d?`<p>${esc(w.d)}</p>`:''}${l?`<a class="btn" href="${esc(l)}" target="_blank" rel="noopener">새 탭에서 열기</a>`:''}</div></div>`;
+  $('#modal').innerHTML=`<div class="ov" data-act="close"><div class="box" data-act="none"><button class="btn x" data-act="close">닫기</button><div class="fr">${e?`<iframe src="${e}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(w.t)}"></iframe>`:im(w.th)?md(w.th,1):`<div class="nov">${l?`<a class="btn fill" href="${esc(l)}" target="_blank" rel="noopener">보러 가기</a>`:'링크나 이미지를 추가해 주세요'}</div>`}</div><h3>${esc(w.t)}</h3>${metaHTML(w, true)}${l?`<a class="btn" href="${esc(l)}" target="_blank" rel="noopener">새 탭에서 열기</a>`:''}</div></div>`;
 }
 
 function open_(c,f,i){
