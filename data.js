@@ -311,56 +311,56 @@ const SITE = {
           "u": "https://blog.naver.com/yedio/223137527369",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA2MjRfMTMw/MDAxNjg3NTc4ODk1NDM0.G1fqHZRKuS1eJbKDE1tq8e6GHkbtUfejMFaRRL-kGrwg.vUPJoVcUQHGbAy_ABa1_y1FzMEz4Iu48GhMaN2ph4Esg.JPEG.yerin_video/%EA%B3%B5%EB%AA%A8%EC%A0%84_%EC%9D%B8%ED%84%B0%EB%B7%B0-01.jpg?type=w773"
+          "th": "images/엄지척.jpg"
         },
         {
           "t": "[자격증] 영상 관련 직업을 꿈꾼다면 어떤 자격증을? 영상 관련 자격증 .ZIP",
           "u": "https://blog.naver.com/yedio/223125250025",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA2MDlfNjkg/MDAxNjg2MzAwNzU2MTcx.pnqJMDWaNau3cUaFkWxu9qh0qsEbOw0pjuYvb2YjD0Ig.weBbvBRR5gwXt0U0Sk_8xOldGrCt0RY-Gtd9JwZXKLsg.JPEG.yerin_video/%EC%98%81%EC%83%81%EC%9E%90%EA%B2%A9%EC%A6%9D-01.jpg?type=w773"
+          "th": "images/영상관련.jpg"
         },
         {
           "t": "[하나은행] 은행 인턴이 궁금하다면 여기로! 금융권 인턴을 꿈꾸는 사람들을 위한 인터뷰",
           "u": "https://blog.naver.com/yedio/223118723807",
           "role": "기획 · 인터뷰 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA2MDJfNjYg/MDAxNjg1Njk4ODQzODgy.kihl1BUaXDqjnRNuz0xZ5GSdWShWOihSn1qpNPL_EfQg.0_fUsHXbpLQpOXGK7m-iALiCZ9lZTUa-VcsNzyLtgQIg.PNG.yerin_video/%ED%95%98%EB%82%98%EC%9D%80%ED%96%89-01.png?type=w773"
+          "th": "images/하나은행.jpg"
         },
         {
           "t": "[비주얼앤위트] 새로운 영상을 창출하는 기업, 비주얼앤위트",
           "u": "https://blog.naver.com/yedio/223106541689",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTlfMjkw/MDAxNjg0NDg0OTIyMTQ5.o-Kg4QCNhNIb0xDLbXvU_EDXIwpx68MWKG_NBNSdfNUg.wwrPs6efmFn6AwMNbghO6YDbX1Gqn4kozu39i5LtuVwg.JPEG.yerin_video/%EB%B9%84%EC%A3%BC%EC%96%BC%EC%95%A4%EC%9C%84%ED%8A%B8-01.jpg?type=w773"
+          "th": "images/기업분석.jpg"
         },
         {
           "t": "[당류저감 공모전] \"닥치는대로 시작하자\" 당류 줄이기 영상 공모전 최우수상 인터뷰",
           "u": "https://blog.naver.com/yedio/223100415192",
           "role": "기획 · 인터뷰 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfODIg/MDAxNjgzODgwOTAxMDcx.P0bQTJszhAQzbIYjU0S-8rmkQJ03Gug_2apWSovfp5sg.LwYmBcfyvRx276c17ny8ynzkZh-girLRpojjGV22hIwg.JPEG.yerin_video/%EB%A7%81%EC%BB%A4%EB%A6%AC%EC%96%B4_6%EC%A3%BC%EC%B0%A8-01.jpg?type=w773"
+          "th": "images/공모전 최우수.jpg"
         },
         {
           "t": "[포트폴리오 제작] 매력적인 포트폴리오를 만드는 3가지 기준!",
           "u": "https://blog.naver.com/yedio/223088483236",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfNDYg/MDAxNjgzODgxMDQ2NzU1.LfqLp4F7nijBqJdNBSgNc78ycQynsyGeEu2QjRYq4t4g.Ay1zTBR6StBq6t1T5XSqCEGPwQYsHLZJ58HKsrk-M50g.JPEG.yerin_video/001.jpg?type=w773"
+          "th": "images/포폴만들기.jpg"
         },
         {
           "t": "[지방시대 대학생 서포터즈] 면접 없는 대외활동! 정치 관련 직업을 꿈꾼다면 여기로!",
           "u": "https://blog.naver.com/yedio/223081442023",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfMzMg/MDAxNjgzODgxMDc4NDI3.2Se-4e8KalTGAQbzitvbei45M95q1y__Kdfn-lR8IlUg.oZymBpwGzxdHMMxEhNfAz5U4xHvQD9MQmi4-JFOKSeEg.PNG.yerin_video/1.png?type=w773"
+          "th": "images/지방시대.jpg"
         },
         {
           "t": "[대학생 메일 꿀팁] 빌넣메일부터 성적 정정까지, 교수님께 메일 보낼 땐 이렇게!",
           "u": "https://blog.naver.com/yedio/223068089375",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfMTgz/MDAxNjgzODgxMTEwODI0.RZQZCowsj9cd6DSXnux0T5_V4hkf-Yi8L1dZUqNdwrQg.d6outQfG9bKu7bmIePNnu4OZmkh6esnynwSZO_I8TEMg.JPEG.yerin_video/%EA%B5%90%EC%88%98%EB%8B%98%EA%BB%98_%EB%A9%94%EC%9D%BC%EB%B3%B4%EB%82%B4%EA%B8%B0-01.jpg?type=w773"
+          "th": "images/메일쓰기.jpg"
         }
       ] },
     ] },
