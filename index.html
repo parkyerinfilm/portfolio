@@ -628,7 +628,12 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset,a=d.act;
  if(a==='none')return;
  if(a==='bio')openBio();
- else if(a==='open')open_(+d.c,+d.f,+d.i);
+ else if(a==='open'){
+  const cat=S.cats[+d.c], fld=cat&&cat.f[+d.f], w=fld&&fld.items[+d.i];
+  const isCardNews=(cat&&cat.n==='카드뉴스')||(fld&&fld.n==='카드뉴스');
+  if(isCardNews&&w&&safe(w.u)){window.open(safe(w.u),'_blank','noopener');}
+  else{open_(+d.c,+d.f,+d.i);}
+ }
  else if(a==='open-pick')openPick_(+d.c,+d.f,+d.i);
  else if(a==='more'){const k=nav.c+'.'+nav.f;nav.more=nav.more===k?null:k;view()}
  else if(a==='close')$('#modal').innerHTML='';
