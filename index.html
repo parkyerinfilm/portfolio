@@ -51,7 +51,7 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .memo-btn:hover{border-color:var(--acc);background:rgba(133,206,209,.12);transform:translateY(-2px)}
 .memo-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* 애플 메모장 스타일 팝업 (--acc #85CED1 포인트 유지) */
+/* 애플 메모장 스타일 팝업 */
 .apple-note{
   background:#1c1c20;
   border:1px solid rgba(133,206,209,.28);
@@ -225,7 +225,6 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .pick-num{font-size:12px;color:var(--mut);font-weight:500}
 .pick-card h3{margin:0;font-size:17px;font-weight:600;line-height:1.4}
 
-/* 3줄 요약 메타 정보 (참여 역할 / 연출 포인트 / 성과) */
 .work-meta{
   list-style:none;
   margin:10px 0 0;
@@ -247,7 +246,6 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 }
 .work-plain{margin:8px 0 0;color:var(--mut);font-size:13.5px;line-height:1.55;white-space:pre-line}
 
-/* 모달 내부 상세 설명 박스 */
 .modal-meta{
   list-style:none;
   margin:14px 0 18px;
@@ -273,10 +271,8 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .list-wrap{margin-top:44px}
 .list-wrap .memo{margin-top:12px}
 
-.feat2{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
-.feat2 h3{margin:8px 0;font-size:24px;font-weight:500}.feat2 p{margin:0;color:#cfcdd6;white-space:pre-line}
 .bd{font-size:12px;color:#0b1a1b;background:var(--acc);border-radius:99px;padding:2px 10px;font-weight:700}
-.memo{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 24px;margin-top:32px}
+.memo{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 24px;margin-top:12px}
 .memo>*{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .memo>*:last-child{border-bottom:0}.memo a:hover{color:var(--acc)}.memo a::after{content:"↗";color:var(--mut);flex-shrink:0}
 .ct{border-top:1px solid var(--line)}
@@ -324,7 +320,7 @@ footer{padding:32px 0 40px;text-align:center;color:var(--mut);font-size:13px;bor
 }
 
 @media(max-width:920px){.pick-grid{grid-template-columns:1fr}}
-@media(max-width:760px){.about2,.feat2,.fold-brief{grid-template-columns:1fr}nav .l a{display:none}.hero .sc{display:none}.an-sheet{padding:18px 18px 24px}}
+@media(max-width:760px){.about2,.fold-brief{grid-template-columns:1fr}nav .l a{display:none}.hero .sc{display:none}.an-sheet{padding:18px 18px 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.trail-item{display:none!important}}
 #cur{display:none}
 @media(pointer:fine){body.cc,body.cc *{cursor:none!important}}
@@ -347,18 +343,25 @@ body.cc #cur{display:block;position:fixed;left:0;top:0;width:30px;height:30px;ma
 <script>
 const $=s=>document.querySelector(s),S=SITE;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const safe=u=>/^https?:\/\//.test(u||'')?u:'';
 const im=p=>/^(images\/[^"'<>\\]+|https:\/\/[^"'<>\\\s]+)$/.test(p||'')&&p.indexOf('..')<0?encodeURI(p):'';
 const md=(p,ctl)=>!im(p)?'':/\.(mp4|webm)$/i.test(p)?`<video src="${im(p)}" ${ctl?'controls autoplay':'autoplay muted loop'} playsinline></video>`:`<img src="${im(p)}" alt="">`;
-let nav={c:null,f:null};
+let nav={c:null,f:null,more:null};
+
+const yt=u=>{
+  const m=embed(u,0),x=m&&m.indexOf('youtube')>0&&m.match(/embed\/([^?]+)/);
+  return x&&x[1]!=='videoseries'?'https://i.ytimg.com/vi/'+x[1]+'/hqdefault.jpg':'';
+};
+const thumb=e=>e&&e.th?md(e.th):(e&&yt(e.u)?`<img src="${yt(e.u)}" alt="">`:'');
 
 function embed(u,auto){try{const x=new URL(u),h=x.hostname.replace('www.',''),q=auto?'?autoplay=1&rel=0':'?rel=0';
  if(h==='youtu.be')return 'https://www.youtube.com/embed/'+encodeURIComponent(x.pathname.slice(1))+q;
+ if(h.endsWith('youtube.com')&&x.pathname==='/playlist'&&x.searchParams.get('list'))return 'https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(x.searchParams.get('list'))+(auto?'&autoplay=1':'');
  if(h.endsWith('youtube.com')){const id=x.searchParams.get('v')||x.pathname.split('/').filter(Boolean).pop();return 'https://www.youtube.com/embed/'+encodeURIComponent(id)+q}
  if(h==='vimeo.com')return 'https://player.vimeo.com/video/'+encodeURIComponent(x.pathname.split('/').filter(Boolean)[0])+(auto?'?autoplay=1':'');
 }catch(e){}return null}
 
-const SERIES_NAMES = ['현장의재구성', '씬속뉴스', '잠못세'];
+const SERIES_NAMES = ['현장의재구성', '쎈속뉴스', '씬속뉴스', '잠못세', '잠못세(연유티)'];
 const isSeriesFolder = f => {
   if(!f) return false;
   const clean = String(f.n || '').replace(/\s+/g, '');
@@ -366,26 +369,10 @@ const isSeriesFolder = f => {
 };
 
 function getTop3(f){
-  const raw = Array.isArray(f.featured) ? f.featured : (Array.isArray(f.picks) ? f.picks : []);
-  const list = [];
-  for(let i = 0; i < 3; i++){
-    if(raw[i]){
-      list.push(raw[i]);
-    }else if(i === 0 && f.fe && (f.fe.t || f.fe.u || f.fe.d || f.fe.th)){
-      list.push(f.fe);
-    }else{
-      list.push({
-        t: `대표작 ${i + 1} 제목`,
-        role: '',
-        point: '',
-        result: '',
-        d: '담당 역할과 편집 포인트를 적어주세요.',
-        u: '',
-        th: ''
-      });
-    }
-  }
-  return list;
+  const raw = Array.isArray(f.featured) ? f.featured : (Array.isArray(f.fe) ? f.fe : (Array.isArray(f.picks) ? f.picks : []));
+  if(raw.length) return raw.slice(0, 3);
+  if(f.fe && (f.fe.t || f.fe.u || f.fe.d || f.fe.th)) return [f.fe];
+  return [];
 }
 
 function metaHTML(w, isModal){
@@ -421,21 +408,26 @@ function proj(){
  else if(!f)h+=`<div class="folds">${c.f.map((x,i)=>fold(x.n,cnt(x)+'개 작업',`data-act="fold" data-f="${i}"`)).join('')}</div>`;
  else if(isSeriesFolder(f)){
   const top3 = getTop3(f);
+  const L = f.items.map(x => Array.isArray(x) ? {t: x[0], u: x[1]} : x);
+  const op = nav.more === nav.c + '.' + nav.f;
+  const N = op ? L.length : 10;
   h+=briefHTML(f);
-  h+=`<div class="pick-subhd">REPRESENTATIVE WORKS · 대표작 3</div>`;
-  h+=`<div class="pick-grid">${top3.map((w,i)=>`
-    <button class="pick-card" data-act="open-pick" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}">
-      <div class="th">${md(w.th)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div>
-      <div class="pick-top"><span class="bd">대표작</span><span class="pick-num">0${i+1}</span></div>
-      <h3>${esc(w.t || `대표작 ${i+1}`)}</h3>
-      ${metaHTML(w, false)}
-    </button>
-  `).join('')}</div>`;
-  h+=`<div class="list-wrap"><div class="pick-subhd">MORE CLIPS · 작업 목록</div><div class="memo">${f.items.map(it=>safe(it.u)?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:`<div>${esc(it.t)}</div>`).join('')||'<div>아직 추가된 링크 목록이 없어요</div>'}</div></div>`;
+  if(top3.length){
+    h+=`<div class="pick-subhd">REPRESENTATIVE WORKS · 대표작</div>`;
+    h+=`<div class="pick-grid">${top3.map((w,i)=>`
+      <button class="pick-card" data-act="open-pick" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}">
+        <div class="th">${thumb(w)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div>
+        <div class="pick-top"><span class="bd">대표작</span><span class="pick-num">0${i+1}</span></div>
+        <h3>${esc(w.t || `대표작 ${i+1}`)}</h3>
+        ${metaHTML(w, false)}
+      </button>
+    `).join('')}</div>`;
+  }
+  h+=`<div class="list-wrap"><div class="pick-subhd">MORE CLIPS · 전체 작업 목록 (${L.length}개)</div><div class="memo">${L.slice(0,N).map(it=>safe(it.u)?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:`<div>${esc(it.t)}</div>`).join('')||'<div>아직 추가된 링크 목록이 없어요</div>'}</div>${L.length>10?`<p style="text-align:center;margin-top:22px"><button class="btn" data-act="more">${op?'접기':'더 보기 ('+(L.length-10)+'개)'}</button></p>`:''}</div>`;
  }
  else{
   h+=briefHTML(f);
-  h+=`<div class="grid">${f.items.map((w,i)=>`<button class="card" data-act="open" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}"><div class="th">${md(w.th)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div><h3>${esc(w.t)}</h3>${metaHTML(w, false)}</button>`).join('')||'<p style="color:var(--mut)">아직 작업이 없어요</p>'}</div>`;
+  h+=`<div class="grid">${f.items.map((w,i)=>`<button class="card" data-act="open" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}"><div class="th">${thumb(w)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div><h3>${esc(w.t)}</h3>${metaHTML(w, false)}</button>`).join('')||'<p style="color:var(--mut)">아직 작업이 없어요</p>'}</div>`;
  }
  return h}
 
@@ -451,7 +443,6 @@ ${im(h.img)?`<section><div class="wrap"><figure class="hl"><div class="im">${md(
 <section id="contact" class="ct"><div class="wrap"><h2>Contact</h2><div class="ls"><a href="mailto:${esc(p.email)}">${esc(p.email)}</a>${p.email2?`<a href="mailto:${esc(p.email2)}">${esc(p.email2)}</a>`:''}</div><div class="sb">${lk(p.insta,'Instagram')}${lk(p.yt,'YouTube')}${lk(p.li,'LinkedIn')}</div></div></section>
 <footer><div class="wrap">${esc(p.outro)}<br>© ${esc(p.name)}(${esc(p.en)})</div></footer>`}
 
-// 애플 메모장 팝업 데이터 (중복 제거 및 카테고리별 정리)
 const APPLE_NOTE = {
   folder: '메모 · PARK YERIN',
   meta: 'PORTFOLIO · 2026',
@@ -473,16 +464,6 @@ const APPLE_NOTE = {
       role: '연합뉴스TV 디지털콘텐츠부 편집팀',
       period: '2024.10 ~ 2026.10',
       desc: '방송/유튜브용 정기 콘텐츠 <현장의재구성> 전담 (편집 담당 | 주 1-2회 제작)\n유튜브 콘텐츠 <씬속뉴스> 비정기적 제작 (영상 자료 조사 및 편집 담당 | 비정기적)\n그 외) 쇼츠 제작, <잠못세> (소재 선별, 자료 조사, 구성안, 편집) 등'
-    },
-    {
-      role: '씨케이브릿지_운영팀',
-      period: '2024.07 ~ 2024.08',
-      desc: ''
-    },
-    {
-      role: '위즈덤 아고라 6기_비디오팀',
-      period: '2023.09 ~ 2024.02',
-      desc: ''
     }
   ],
   campus: [
@@ -502,6 +483,16 @@ const APPLE_NOTE = {
     '🔠 토익스피킹 IM3'
   ],
   activities: [
+    {
+      role: '씨케이브릿지_운영팀',
+      period: '2024.07 ~ 2024.08',
+      desc: ''
+    },
+    {
+      role: '위즈덤 아고라 6기_비디오팀',
+      period: '2023.09 ~ 2024.02',
+      desc: ''
+    },
     {
       role: '링커리어 콘텐츠 에디터 14기',
       period: '2023',
@@ -639,10 +630,11 @@ document.addEventListener('click',e=>{
  if(a==='bio')openBio();
  else if(a==='open')open_(+d.c,+d.f,+d.i);
  else if(a==='open-pick')openPick_(+d.c,+d.f,+d.i);
+ else if(a==='more'){const k=nav.c+'.'+nav.f;nav.more=nav.more===k?null:k;view()}
  else if(a==='close')$('#modal').innerHTML='';
  else if(a==='cat'){nav.c=+d.c;nav.f=S.cats[nav.c].f.length===1?0:null;view();go()}
  else if(a==='fold'){nav.f=+d.f;view();go()}
- else if(a==='home'){nav={c:null,f:null};view();go()}
+ else if(a==='home'){nav={c:null,f:null,more:null};view();go()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').innerHTML=''});
 
