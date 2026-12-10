@@ -311,56 +311,56 @@ const SITE = {
           "u": "https://blog.naver.com/yedio/223137527369",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/엄지척.jpg"
+          "th": "images/thumps up.jpg"
         },
         {
           "t": "[자격증] 영상 관련 직업을 꿈꾼다면 어떤 자격증을? 영상 관련 자격증 .ZIP",
           "u": "https://blog.naver.com/yedio/223125250025",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/영상관련.jpg"
+          "th": "images/video.jpg"
         },
         {
           "t": "[하나은행] 은행 인턴이 궁금하다면 여기로! 금융권 인턴을 꿈꾸는 사람들을 위한 인터뷰",
           "u": "https://blog.naver.com/yedio/223118723807",
           "role": "기획 · 인터뷰 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/하나은행.png"
+          "th": "images/bank.png"
         },
         {
           "t": "[비주얼앤위트] 새로운 영상을 창출하는 기업, 비주얼앤위트",
           "u": "https://blog.naver.com/yedio/223106541689",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/기업분석.jpg"
+          "th": "images/visual.jpg"
         },
         {
           "t": "[당류저감 공모전] \"닥치는대로 시작하자\" 당류 줄이기 영상 공모전 최우수상 인터뷰",
           "u": "https://blog.naver.com/yedio/223100415192",
           "role": "기획 · 인터뷰 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/공모전 최우수.jpg"
+          "th": "images/winner.jpg"
         },
         {
           "t": "[포트폴리오 제작] 매력적인 포트폴리오를 만드는 3가지 기준!",
           "u": "https://blog.naver.com/yedio/223088483236",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/포폴만들기.jpg"
+          "th": "images/portfolio.jpg"
         },
         {
           "t": "[지방시대 대학생 서포터즈] 면접 없는 대외활동! 정치 관련 직업을 꿈꾼다면 여기로!",
           "u": "https://blog.naver.com/yedio/223081442023",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/지방시대.png"
+          "th": "images/interview.png"
         },
         {
           "t": "[대학생 메일 꿀팁] 빌넣메일부터 성적 정정까지, 교수님께 메일 보낼 땐 이렇게!",
           "u": "https://blog.naver.com/yedio/223068089375",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "images/메일쓰기.jpg"
+          "th": "images/mail.jpg"
         }
       ] },
     ] },
