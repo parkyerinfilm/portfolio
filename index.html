@@ -358,7 +358,7 @@ function embed(u,auto){try{const x=new URL(u),h=x.hostname.replace('www.',''),q=
  if(h==='vimeo.com')return 'https://player.vimeo.com/video/'+encodeURIComponent(x.pathname.split('/').filter(Boolean)[0])+(auto?'?autoplay=1':'');
 }catch(e){}return null}
 
-const SERIES_NAMES = ['현장의재구성', '쎈속뉴스', '잠못세'];
+const SERIES_NAMES = ['현장의재구성', '씬속뉴스', '잠못세'];
 const isSeriesFolder = f => {
   if(!f) return false;
   const clean = String(f.n || '').replace(/\s+/g, '');
@@ -459,7 +459,7 @@ const APPLE_NOTE = {
     {
       role: '연합뉴스TV 디지털콘텐츠부 영상편집팀',
       period: '2024. 10 ~ 2026. 10 | 파견',
-      desc: '방송/유튜브용 정기 콘텐츠 <현장의재구성> 전담 (편집 담당 | 주 1-2회 제작)\n유튜브 콘텐츠 <쎈속뉴스> 비정기적 제작 (영상 자료 조사 및 편집 담당 | 비정기적)\n그 외) 쇼츠 제작 , <잠못세> (소재 선별, 자료 조사, 구성안, 편집) 등'
+      desc: '방송/유튜브용 정기 콘텐츠 <현장의재구성> 전담 (편집 담당 | 주 1-2회 제작)\n유튜브 콘텐츠 <씬속뉴스> 비정기적 제작 (영상 자료 조사 및 편집 담당 | 비정기적)\n그 외) 쇼츠 제작 , <잠못세> (소재 선별, 자료 조사, 구성안, 편집) 등'
     },
     {
       role: '동서대학교 방송영상학과 졸업',
