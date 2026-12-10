@@ -318,8 +318,7 @@ const SITE = {
           "u": "https://blog.naver.com/yedio/223125250025",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA2MDlfNjkg/MDAxNjg2MzAwNzU2MTcx.pnqJMDWaNau3cUaFkWxu9qh0qsEbOw0pjuYvb2YjD0Ig.weBbvBRR5gwXt0U0Sk_8xOldGrCt0RY-Gtd9JwZXKLsg.JPEG.yerin_video/%EC%98%81%EC%83%81%EC%9E%90%EA%B2%A9%EC%A6%9D-01.jpg?type=w773
-"
+          "th": "https://postfiles.pstatic.net/MjAyMzA2MDlfNjkg/MDAxNjg2MzAwNzU2MTcx.pnqJMDWaNau3cUaFkWxu9qh0qsEbOw0pjuYvb2YjD0Ig.weBbvBRR5gwXt0U0Sk_8xOldGrCt0RY-Gtd9JwZXKLsg.JPEG.yerin_video/%EC%98%81%EC%83%81%EC%9E%90%EA%B2%A9%EC%A6%9D-01.jpg?type=w773"
         },
         {
           "t": "[하나은행] 은행 인턴이 궁금하다면 여기로! 금융권 인턴을 꿈꾸는 사람들을 위한 인터뷰",
@@ -340,16 +339,14 @@ const SITE = {
           "u": "https://blog.naver.com/yedio/223100415192",
           "role": "기획 · 인터뷰 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfODIg/MDAxNjgzODgwOTAxMDcx.P0bQTJszhAQzbIYjU0S-8rmkQJ03Gug_2apWSovfp5sg.LwYmBcfyvRx276c17ny8ynzkZh-girLRpojjGV22hIwg.JPEG.yerin_video/%EB%A7%81%EC%BB%A4%EB%A6%AC%EC%96%B4_6%EC%A3%BC%EC%B0%A8-01.jpg?type=w773
-"
+          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfODIg/MDAxNjgzODgwOTAxMDcx.P0bQTJszhAQzbIYjU0S-8rmkQJ03Gug_2apWSovfp5sg.LwYmBcfyvRx276c17ny8ynzkZh-girLRpojjGV22hIwg.JPEG.yerin_video/%EB%A7%81%EC%BB%A4%EB%A6%AC%EC%96%B4_6%EC%A3%BC%EC%B0%A8-01.jpg?type=w773"
         },
         {
           "t": "[포트폴리오 제작] 매력적인 포트폴리오를 만드는 3가지 기준!",
           "u": "https://blog.naver.com/yedio/223088483236",
           "role": "기획 · 카드뉴스 제작",
           "d": "링커리어 콘텐츠 에디터 활동 카드뉴스",
-          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfNDYg/MDAxNjgzODgxMDQ2NzU1.LfqLp4F7nijBqJdNBSgNc78ycQynsyGeEu2QjRYq4t4g.Ay1zTBR6StBq6t1T5XSqCEGPwQYsHLZJ58HKsrk-M50g.JPEG.yerin_video/001.jpg?type=w773
-"
+          "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfNDYg/MDAxNjgzODgxMDQ2NzU1.LfqLp4F7nijBqJdNBSgNc78ycQynsyGeEu2QjRYq4t4g.Ay1zTBR6StBq6t1T5XSqCEGPwQYsHLZJ58HKsrk-M50g.JPEG.yerin_video/001.jpg?type=w773"
         },
         {
           "t": "[지방시대 대학생 서포터즈] 면접 없는 대외활동! 정치 관련 직업을 꿈꾼다면 여기로!",
@@ -366,6 +363,7 @@ const SITE = {
           "th": "https://postfiles.pstatic.net/MjAyMzA1MTJfMTgz/MDAxNjgzODgxMTEwODI0.RZQZCowsj9cd6DSXnux0T5_V4hkf-Yi8L1dZUqNdwrQg.d6outQfG9bKu7bmIePNnu4OZmkh6esnynwSZO_I8TEMg.JPEG.yerin_video/%EA%B5%90%EC%88%98%EB%8B%98%EA%BB%98_%EB%A9%94%EC%9D%BC%EB%B3%B4%EB%82%B4%EA%B8%B0-01.jpg?type=w773"
         }
       ] },
+    ] },
     ] },
     { n: "자막 디자인", f: [
       { n: "자막 디자인", mode: "cards", fe: [], items: [] },
