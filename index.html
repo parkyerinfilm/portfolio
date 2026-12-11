@@ -154,8 +154,24 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .sub{margin:0 0 18px;font-size:13px;letter-spacing:.2em;color:var(--mut);font-weight:500}
 .job{padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid var(--line)}.job b{display:block;font-weight:500;font-size:18px;margin-bottom:4px}
 .job span{display:block;color:#cfcdd6;white-space:pre-line;font-size:15px}
-.crumb{display:flex;gap:10px;align-items:center;margin:-16px 0 28px;color:var(--mut);font-size:14px}
-.crumb button{background:none;border:0;padding:0;color:var(--acc);cursor:pointer}.crumb b{color:var(--fg);font-weight:500}
+
+/* 경로 표시 + 미감을 지키는 작은 뒤로가기 링크 */
+.crumb{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;
+  margin:-16px 0 28px;color:var(--mut);font-size:14px;
+}
+.crumb-path{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.crumb-path button{background:none;border:0;padding:0;color:var(--acc);cursor:pointer}
+.crumb-path button:hover{text-decoration:underline;text-underline-offset:3px}
+.crumb-path b{color:var(--fg);font-weight:500}
+.back-link{
+  display:inline-flex;align-items:center;gap:5px;
+  background:none;border:0;padding:2px 0;
+  color:var(--mut);font-size:13px;cursor:pointer;
+  transition:color .2s,transform .2s;
+}
+.back-link:hover{color:var(--acc);transform:translateX(-2px)}
+
 .folds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 22px;padding-top:14px}
 .fold{position:relative;display:block;width:100%;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--bg2);border-radius:4px 14px 14px 14px;padding:46px 20px 20px;transition:transform .25s,border-color .25s}
 .fold::before{content:"";position:absolute;left:-1px;top:-14px;width:84px;height:15px;background:var(--bg2);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
@@ -403,7 +419,12 @@ const fold=(n,s,at)=>`<button class="fold" ${at}><b>${esc(n)}</b><small>${s}</sm
 
 function proj(){
  const C=S.cats,c=C[nav.c],f=c&&c.f[nav.f];let h='<h2>Projects</h2>';
- if(c)h+=`<div class="crumb"><button data-act="home">전체</button><span>/</span>${f&&c.f.length>1?`<button data-act="cat" data-c="${nav.c}">${esc(c.n)}</button><span>/</span><b>${esc(f.n)}</b>`:`<b>${esc(c.n)}</b>`}</div>`;
+ if(c){
+  const backAct = (f && c.f.length > 1)
+    ? `data-act="cat" data-c="${nav.c}"`
+    : `data-act="home"`;
+  h+=`<div class="crumb"><div class="crumb-path"><button data-act="home">전체</button><span>/</span>${f&&c.f.length>1?`<button data-act="cat" data-c="${nav.c}">${esc(c.n)}</button><span>/</span><b>${esc(f.n)}</b>`:`<b>${esc(c.n)}</b>`}</div><button class="back-link" ${backAct}>← 뒤로가기</button></div>`;
+ }
  if(!c)h+=`<div class="folds">${C.map((x,i)=>fold(x.n,x.f.reduce((a,b)=>a+cnt(b),0)+'개 작업',`data-act="cat" data-c="${i}"`)).join('')}</div>`;
  else if(!f)h+=`<div class="folds">${c.f.map((x,i)=>fold(x.n,cnt(x)+'개 작업',`data-act="fold" data-f="${i}"`)).join('')}</div>`;
  else if(isSeriesFolder(f)){
