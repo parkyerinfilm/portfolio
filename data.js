@@ -12,18 +12,18 @@ const SITE = {
   profile: {
     name: "박예린",
     en: "PARK YERIN",
-    tag: "좋은 순간을 기획하고, 매력적인 장면으로 만드는 제작자",
+    tag: "좋은 순간을 기획하고 매력적인 장면으로 만드는 제작자",
     role: "영상 제작자",
     tools: "Premiere Pro / Photoshop / Illustrator / After Effects",   // / 로 구분하면 태그로 나뉘어요
     hero: "",   // 첫 화면 배너. 예: "images/banner.jpg" 또는 "images/banner.mp4"
-    about: "좋은 순간을 기획하고, 매력적인 장면으로 만드는 제작자, 박예린입니다.",
+    about: "좋은 순간을 기획하고 매력적인 장면으로 만드는 제작자, 박예린입니다.",
     statement: "시각과 청각을 활용하는 영상은 사람들에게 다양한 감정과 경험을 전달할 수 있는 매력적인 매체라고 생각합니다. 때로는 현실에서 경험하기 어려운 환상을 선사하고, 때로는 잊고 있던 추억을 떠올리게 하기도 합니다.\n\n저는 이러한 영상의 힘이 좋은 기획에서 시작된다고 생각합니다. 무엇을 보여주고 어떤 경험을 전달할 것인지 고민하고, 이를 촬영으로 구체화하며, 편집을 통해 하나의 완성된 콘텐츠로 만들어갑니다.\n\n단순히 장면을 기록하는 것을 넘어, 그 안에 담긴 사람과 순간의 매력을 발견하고 보는 사람에게도 즐거움과 여운을 전하는 영상을 만들고 싶습니다.",
     email: "yerin_video@naver.com",
     email2: "parkyerin81@gmail.com",   // 필요 없으면 "" 로 비워 두세요
     insta: "https://www.instagram.com/p.yerin.k61",
     yt: "https://www.youtube.com/@Yeol_Ari_61",
     li: "https://www.linkedin.com/in/yerineditor",
-    outro: "좋은 순간을 기획하고, 매력적인 장면으로 담아내다."
+    outro: "좋은 순간을 기획하고 매력적인 장면으로 담아내다."
   },
 
   // 첫 화면 아래 와이드 이미지 (없으면 img: "" 로 두면 빈 칸으로 숨겨져요)
