@@ -60,6 +60,9 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
   width:min(700px,100%);
   box-shadow:0 28px 70px rgba(0,0,0,.72);
 }
+.apple-note.compact{
+  width:min(460px,100%);
+}
 .an-bar{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:13px 18px;
@@ -82,6 +85,35 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
   max-height:76vh;
   overflow-y:auto;
   background-image:linear-gradient(to bottom, rgba(133,206,209,.04), transparent 140px);
+}
+.an-empty-sheet{
+  padding:32px 24px 36px;
+  text-align:center;
+  background-image:linear-gradient(to bottom, rgba(133,206,209,.04), transparent 140px);
+}
+.an-empty-badge{
+  display:inline-block;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--acc);
+  border:1px solid rgba(133,206,209,.4);
+  background:rgba(133,206,209,.08);
+  border-radius:99px;
+  padding:3px 12px;
+  margin-bottom:14px;
+}
+.an-empty-title{
+  margin:0 0 8px;
+  font-size:18px;
+  font-weight:700;
+  color:var(--fg);
+}
+.an-empty-msg{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.7;
+  color:#c9c7d1;
 }
 .an-meta{
   text-align:center;
@@ -212,7 +244,7 @@ h2{margin:0 0 40px;font:500 clamp(26px,4vw,40px)/1.2 var(--f);letter-spacing:-.0
 .card:hover{border-color:var(--acc);transform:translateY(-3px)}
 .th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#112427;border:1px solid var(--line)}
 .th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .th img,.card:hover .th video{transform:scale(1.04)}
-.th .pl{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(244,243,240,.92);display:grid;place-items:center}
+.th .pl{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:rgba(244,243,240,.92);display:grid;place-items:center;pointer-events:none}
 .th .pl::after{content:"";border-left:14px solid #17140c;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .card h3{margin:14px 0 0;font-size:18px;font-weight:600;line-height:1.4}.card .m{color:var(--mut);font-size:14px;margin-top:4px;white-space:pre-line}
 
@@ -369,6 +401,7 @@ const yt=u=>{
   return x&&x[1]!=='videoseries'?'https://i.ytimg.com/vi/'+x[1]+'/hqdefault.jpg':'';
 };
 const thumb=e=>e&&e.th?md(e.th):(e&&yt(e.u)?`<img src="${yt(e.u)}" alt="">`:'');
+const showPlay=(w,isCardNews)=>!isCardNews&&(Boolean(embed(w&&w.u,0))||Boolean(safe(w&&w.u))||!im(w&&w.th));
 
 function embed(u,auto){try{const x=new URL(u),h=x.hostname.replace('www.',''),q=auto?'?autoplay=1&rel=0':'?rel=0';
  if(h==='youtu.be')return 'https://www.youtube.com/embed/'+encodeURIComponent(x.pathname.slice(1))+q;
@@ -437,7 +470,7 @@ function proj(){
     h+=`<div class="pick-subhd">REPRESENTATIVE WORKS · 대표작</div>`;
     h+=`<div class="pick-grid">${top3.map((w,i)=>`
       <button class="pick-card" data-act="open-pick" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}">
-        <div class="th">${thumb(w)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div>
+        <div class="th">${thumb(w)}${showPlay(w,false)?'<span class="pl"></span>':''}</div>
         <div class="pick-top"><span class="bd">대표작</span><span class="pick-num">0${i+1}</span></div>
         <h3>${esc(w.t || `대표작 ${i+1}`)}</h3>
         ${metaHTML(w, false)}
@@ -447,8 +480,9 @@ function proj(){
   h+=`<div class="list-wrap"><div class="pick-subhd">MORE CLIPS · 전체 작업 목록 (${L.length}개)</div><div class="memo">${L.slice(0,N).map(it=>safe(it.u)?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(it.t)}</a>`:`<div>${esc(it.t)}</div>`).join('')||'<div>아직 추가된 링크 목록이 없어요</div>'}</div>${L.length>10?`<p style="text-align:center;margin-top:22px"><button class="btn" data-act="more">${op?'접기':'더 보기 ('+(L.length-10)+'개)'}</button></p>`:''}</div>`;
  }
  else{
+  const isCardNews=(c&&c.n==='카드뉴스')||(f&&f.n==='카드뉴스');
   h+=briefHTML(f);
-  h+=`<div class="grid">${f.items.map((w,i)=>`<button class="card" data-act="open" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}"><div class="th">${thumb(w)}${embed(w.u,0)||!im(w.th)?'<span class="pl"></span>':''}</div><h3>${esc(w.t)}</h3>${metaHTML(w, false)}</button>`).join('')||'<p style="color:var(--mut)">아직 작업이 없어요</p>'}</div>`;
+  h+=`<div class="grid">${f.items.map((w,i)=>`<button class="card" data-act="open" data-c="${nav.c}" data-f="${nav.f}" data-i="${i}"><div class="th">${thumb(w)}${showPlay(w,isCardNews)?'<span class="pl"></span>':''}</div><h3>${esc(w.t)}</h3>${metaHTML(w, false)}</button>`).join('')||'<p style="color:var(--mut)">아직 작업이 없어요</p>'}</div>`;
  }
  return h}
 
@@ -567,6 +601,26 @@ function renderNoteCards(list){
   `).join('');
 }
 
+function openComingSoon(label){
+  $('#modal').innerHTML = `
+  <div class="ov" data-act="close">
+    <div class="apple-note compact" data-act="none" role="dialog" aria-modal="true" aria-label="업데이트 예정 안내">
+      <div class="an-bar">
+        <div class="an-left">
+          <div class="an-lights"><i></i><i></i><i></i></div>
+          <div class="an-folder"><span>메모 · ${esc(label || 'ARCHIVE')}</span></div>
+        </div>
+        <button class="btn" data-act="close">닫기</button>
+      </div>
+      <div class="an-empty-sheet">
+        <div class="an-empty-badge">COMING SOON</div>
+        <h3 class="an-empty-title">${esc(label || '해당 항목')}</h3>
+        <p class="an-empty-msg">곧 업데이트 될 예정입니다.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
 function openBio(){
   const n = APPLE_NOTE;
   $('#modal').innerHTML = `
@@ -658,8 +712,19 @@ document.addEventListener('click',e=>{
  else if(a==='open-pick')openPick_(+d.c,+d.f,+d.i);
  else if(a==='more'){const k=nav.c+'.'+nav.f;nav.more=nav.more===k?null:k;view()}
  else if(a==='close')$('#modal').innerHTML='';
- else if(a==='cat'){nav.c=+d.c;nav.f=S.cats[nav.c].f.length===1?0:null;view();go()}
- else if(a==='fold'){nav.f=+d.f;view();go()}
+ else if(a==='cat'){
+  const cat=S.cats[+d.c];
+  if(!cat)return;
+  const total=cat.f.reduce((acc,fld)=>acc+cnt(fld),0);
+  if(total===0){openComingSoon(cat.n);return;}
+  nav.c=+d.c;nav.f=cat.f.length===1?0:null;view();go();
+ }
+ else if(a==='fold'){
+  const cat=S.cats[nav.c], fld=cat&&cat.f[+d.f];
+  if(!fld)return;
+  if(cnt(fld)===0){openComingSoon(fld.n);return;}
+  nav.f=+d.f;view();go();
+ }
  else if(a==='home'){nav={c:null,f:null,more:null};view();go()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').innerHTML=''});
