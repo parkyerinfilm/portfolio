@@ -526,3 +526,281 @@ const APPLE_NOTE = {
       name: 'Illustrator',
       desc: '펜툴과 도형을 활용한 간단한 포스터 및 로고 작업 | PPT 제작 등'
     }
+  ],
+  licenses: [
+    '🎨 GTQ 포토샵 자격증 1급',
+    '🔠 토익스피킹 IM3'
+  ],
+  activities: [
+    {
+      role: '씨케이브릿지_운영팀',
+      period: '2024.07 ~ 2024.08',
+      desc: ''
+    },
+    {
+      role: '위즈덤 아고라 6기_비디오팀',
+      period: '2023.09 ~ 2024.02',
+      desc: ''
+    },
+    {
+      role: '링커리어 콘텐츠 에디터 14기',
+      period: '2023',
+      desc: '대학생 커뮤니티 관리 | 인터뷰이 선정 및 진행 | 일러스트 활용 카드뉴스 제작 등'
+    },
+    {
+      role: '에듀윌 토익 서포터즈 8기',
+      period: '2023',
+      desc: ''
+    },
+    {
+      role: '키네마스터 대학생 서포터즈 1기',
+      period: '2023',
+      desc: ''
+    },
+    {
+      role: '교외동아리 INY STUDIO',
+      period: '2021 ~ 2023',
+      desc: ''
+    }
+  ],
+  campus: [
+    {
+      role: '‘송월타올’ 협업 영상 제작',
+      period: '2024 - 1',
+      desc: ''
+    },
+    {
+      role: '교내 방송국 “DSUBS” 국원',
+      period: '2020.03 ~ 2022.02',
+      desc: '아침 라디오 송출 | 유튜브 콘텐츠 제작 | 학교 행사 참여 등'
+    }
+  ],
+  education: [
+    {
+      role: '동서대학교 방송영상학과',
+      period: '2020.03 ~ 2025.02',
+      desc: ''
+    },
+    {
+      role: '사천고등학교',
+      period: '2017.03 ~ 2020.02',
+      desc: ''
+    }
+  ]
+};
+
+function renderNoteCards(list){
+  return list.map(item => `
+    <div class="an-item">
+      <div class="an-item-top">
+        <b>${esc(item.role)}</b>
+        ${item.period ? `<small>${esc(item.period)}</small>` : ''}
+      </div>
+      ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
+    </div>
+  `).join('');
+}
+
+function openComingSoon(label){
+  $('#modal').innerHTML = `
+  <div class="ov" data-act="close">
+    <div class="apple-note compact" data-act="none" role="dialog" aria-modal="true" aria-label="업데이트 예정 안내">
+      <div class="an-bar">
+        <div class="an-left">
+          <div class="an-lights"><i></i><i></i><i></i></div>
+          <div class="an-folder"><span>메모 · ${esc(label || 'ARCHIVE')}</span></div>
+        </div>
+        <button class="btn" data-act="close">닫기</button>
+      </div>
+      <div class="an-empty-sheet">
+        <div class="an-empty-badge">COMING SOON</div>
+        <h3 class="an-empty-title">${esc(label || '해당 항목')}</h3>
+        <p class="an-empty-msg">곧 업데이트 될 예정입니다.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openBio(){
+  const n = APPLE_NOTE;
+  $('#modal').innerHTML = `
+  <div class="ov" data-act="close">
+    <div class="apple-note" data-act="none" role="dialog" aria-modal="true" aria-label="애플 메모장 세부 프로필">
+      <div class="an-bar">
+        <div class="an-left">
+          <div class="an-lights"><i></i><i></i><i></i></div>
+          <div class="an-folder"><span>${esc(n.folder)}</span></div>
+        </div>
+        <button class="btn" data-act="close">닫기</button>
+      </div>
+      <div class="an-sheet">
+        <div class="an-meta">${esc(n.meta)}</div>
+        <h3 class="an-title">${esc(n.title)}</h3>
+
+        <div class="an-group">
+          <div class="an-sec-hd">💼 커리어</div>
+          <div class="an-cards">${renderNoteCards(n.career)}</div>
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">SKILL TOOL</div>
+          <div class="an-cards">
+            ${n.tools.map(t => `
+              <div class="an-item">
+                <div class="an-item-top"><b>${esc(t.name)}</b></div>
+                ${t.desc ? `<p>${esc(t.desc)}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">📗 자격증 &amp; 어학</div>
+          <div class="an-badges">
+            ${n.licenses.map(lic => `<span class="an-badge">${esc(lic)}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">✏ 대외활동</div>
+          <div class="an-cards">${renderNoteCards(n.activities)}</div>
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">⛪ 교내 활동</div>
+          <div class="an-cards">${renderNoteCards(n.campus)}</div>
+        </div>
+
+        <div class="an-group">
+          <div class="an-sec-hd">🎓 학력</div>
+          <div class="an-cards">${renderNoteCards(n.education)}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderModalWork(w){
+  if(!w)return;
+  const e=embed(w.u,1),l=safe(w.u);
+  $('#modal').innerHTML=`<div class="ov" data-act="close"><div class="box" data-act="none"><button class="btn x" data-act="close">닫기</button><div class="fr">${e?`<iframe src="${e}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(w.t)}"></iframe>`:im(w.th)?md(w.th,1):`<div class="nov">${l?`<a class="btn fill" href="${esc(l)}" target="_blank" rel="noopener">보러 가기</a>`:'링크나 이미지를 추가해 주세요'}</div>`}</div><h3>${esc(w.t)}</h3>${metaHTML(w, true)}${l?`<a class="btn" href="${esc(l)}" target="_blank" rel="noopener">새 탭에서 열기</a>`:''}</div></div>`;
+}
+
+function open_(c,f,i){
+  const w=S.cats[c]&&S.cats[c].f[f]&&S.cats[c].f[f].items[i];
+  renderModalWork(w);
+}
+
+function openPick_(c,f,i){
+  const folder=S.cats[c]&&S.cats[c].f[f];
+  if(!folder)return;
+  const w=getTop3(folder)[i];
+  renderModalWork(w);
+}
+
+const go=()=>$('#projects').scrollIntoView({behavior:'smooth'});
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;const d=el.dataset,a=d.act;
+ if(a==='none')return;
+ if(a==='bio')openBio();
+ else if(a==='open'){
+  const cat=S.cats[+d.c], fld=cat&&cat.f[+d.f], w=fld&&fld.items[+d.i];
+  const isDirectLink=(cat&&cat.n==='카드뉴스')||(fld&&fld.n==='카드뉴스');
+  if(isDirectLink&&w&&safe(w.u)){window.open(safe(w.u),'_blank','noopener');}
+  else{open_(+d.c,+d.f,+d.i);}
+ }
+ else if(a==='open-pick')openPick_(+d.c,+d.f,+d.i);
+ else if(a==='more'){const k=nav.c+'.'+nav.f;nav.more=nav.more===k?null:k;view()}
+ else if(a==='close')$('#modal').innerHTML='';
+ else if(a==='cat'){
+  const cat=S.cats[+d.c];
+  if(!cat)return;
+  const total=cat.f.reduce((acc,fld)=>acc+cnt(fld),0);
+  if(total===0){openComingSoon(cat.n);return;}
+  nav.c=+d.c;nav.f=cat.f.length===1?0:null;view();go();
+ }
+ else if(a==='fold'){
+  const cat=S.cats[nav.c], fld=cat&&cat.f[+d.f];
+  if(!fld)return;
+  if(cnt(fld)===0){openComingSoon(fld.n);return;}
+  nav.f=+d.f;view();go();
+ }
+ else if(a==='home'){nav={c:null,f:null,more:null};view();go()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').innerHTML=''});
+
+let pt=[innerWidth/2,innerHeight/2];
+addEventListener('pointermove',e=>{pt=[e.clientX,e.clientY]});
+function intro(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const cv=document.createElement('canvas');cv.id='stars';document.body.appendChild(cv);
+ const g=cv.getContext('2d'),dp=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dp;cv.height=H*dp;g.scale(dp,dp);
+ const cols=['#fff','#85CED1','#bfeaec','#e6fbfb'],N=Math.min(150,Math.round(W/7));
+ const st=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,d:Math.random()*.7,r:2+Math.random()*5,c:cols[Math.random()*4|0],w:(Math.random()-.5)*160,ph:Math.random()*6}));
+ const sp=(x,y,r)=>{g.beginPath();g.moveTo(x,y-r);g.quadraticCurveTo(x,y,x+r,y);g.quadraticCurveTo(x,y,x,y+r);g.quadraticCurveTo(x,y,x-r,y);g.quadraticCurveTo(x,y,x,y-r);g.fill()};
+ const t0=performance.now(),D=2.0;let done=false;
+ (function f(now){const t=(now-t0)/1000;g.globalAlpha=1;g.fillStyle='#0d0d10';g.fillRect(0,0,W,H);
+  const tx=pt[0],ty=pt[1];let ar=0;
+  for(const s of st){const p=Math.min(Math.max((t-s.d)/1.2,0),1),e=p*p*(3-2*p),sw=Math.sin(p*Math.PI)*s.w;
+   const x=s.x+(tx-s.x)*e+sw,y=s.y+(ty-s.y)*e-sw*.5,tw=.6+.4*Math.sin(t*9+s.ph);ar+=e;
+   g.globalAlpha=Math.min(1,p*4)*(1-e*.25);g.fillStyle=s.c;sp(x,y,s.r*tw*(1-e*.5))}
+  const pr=ar/N;g.globalAlpha=pr*.9;g.fillStyle='#85CED1';g.beginPath();g.arc(tx,ty,24+pr*Math.max(W,H)*.6*(t>D-.4?1:0.08),0,7);g.fill();
+  if(t<D)requestAnimationFrame(f);else if(!done){done=true;cv.style.transition='opacity .9s';cv.style.opacity=0;setTimeout(()=>cv.remove(),1000)}
+ })(t0);
+}
+
+if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const stars=['✦','✧','★'];
+ const words=['CUT','SCENE','FRAME','PLAY','STORY','EDIT','MOMENT'];
+ const starColors=['#ffffff','#85CED1','#bfeaec'];
+ let lastTrail=0;
+
+ addEventListener('mousemove',e=>{
+  const hero=$('.hero');
+  if(!hero)return;
+  const r=hero.getBoundingClientRect();
+  const inHero=e.clientX>=r.left && e.clientX<=r.right && e.clientY>=r.top && e.clientY<=r.bottom;
+  if(!inHero)return;
+
+  const now=performance.now();
+  if(now-lastTrail<75)return;
+  lastTrail=now;
+
+  const isWord=Math.random()<0.35;
+  const el=document.createElement('span');
+  el.className='trail-item '+(isWord?'word':'star');
+
+  if(isWord){
+   el.textContent=words[Math.floor(Math.random()*words.length)];
+  }else{
+   el.textContent=stars[Math.floor(Math.random()*stars.length)];
+   el.style.color=starColors[Math.floor(Math.random()*starColors.length)];
+  }
+
+  const dx=(Math.random()-.5)*36;
+  const dy=-18-Math.random()*28;
+  const rot=(Math.random()-.5)*40;
+
+  el.style.left=e.clientX+'px';
+  el.style.top=e.clientY+'px';
+  el.style.setProperty('--dx',dx+'px');
+  el.style.setProperty('--dy',dy+'px');
+  el.style.setProperty('--rot',rot+'deg');
+
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),850);
+ });
+}
+
+if(matchMedia('(pointer:fine)').matches){
+ const c=$('#cur');document.body.classList.add('cc');let x=-100,y=-100,tx=-100,ty=-100;
+ addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;
+  c.className=e.target.closest('.card,.pick-card')?'play':e.target.closest('a,button,[data-act]')?'lock':''});
+ (function f(){x+=(tx-x)*.22;y+=(ty-y)*.22;c.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(f)})();
+ document.documentElement.addEventListener('mouseleave',()=>c.style.opacity=0);
+ document.documentElement.addEventListener('mouseenter',()=>c.style.opacity=1);
+}
+view();intro();
+</script>
+</body>
+</html>
